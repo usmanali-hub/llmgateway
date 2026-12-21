@@ -1,0 +1,26 @@
+[build-system]
+requires = ["setuptools>=61"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "llmgateway"
+version = "0.1.0"
+description = "Routing, caching, cost tracking for LLM apps (deterministic mock providers, stdlib only)"
+readme = "README.md"
+requires-python = ">=3.12"
+license = { text = "MIT" }
+authors = [{ name = "Usman Ali" }]
+dependencies = []
+
+[project.optional-dependencies]
+dev = ["pytest"]
+
+[project.scripts]
+llmgateway = "llmgateway.cli:main"
+
+[tool.setuptools]
+packages = ["llmgateway"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["."]

@@ -1,0 +1,120 @@
+{
+  "workload": {
+    "requests": 500,
+    "seed": 1234,
+    "unique_prompts_in_pool": 80,
+    "normalized_variants": "every 5th request uppercased/padded",
+    "gateway_quality_floor": 0.8,
+    "latency_note": "simulated provider latency, not measured network latency"
+  },
+  "gateway": {
+    "arm": "gateway (routing+cache)",
+    "requests": 500,
+    "successes": 500,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "total_cost_usd": 0.017216,
+    "total_tokens": 2152,
+    "mean_latency_ms_simulated": 9.567,
+    "p95_latency_ms_simulated": 58.45,
+    "cache_hit_rate": 0.84,
+    "cache_hits_exact": 280,
+    "cache_hits_normalized": 140,
+    "cache_misses": 80,
+    "total_attempts": 80,
+    "total_retries": 0,
+    "wall_time_s": 0.004,
+    "per_provider": {
+      "mock-standard": {
+        "requests": 80,
+        "input_tokens": 572,
+        "output_tokens": 1580,
+        "cost_usd": 0.017216
+      }
+    }
+  },
+  "baseline": {
+    "arm": "baseline (mock-premium, no cache)",
+    "requests": 500,
+    "successes": 500,
+    "failures": 0,
+    "failure_rate": 0.0,
+    "total_cost_usd": 0.40812,
+    "total_tokens": 13604,
+    "mean_latency_ms_simulated": 107.31,
+    "p95_latency_ms_simulated": 122.5,
+    "cache_hit_rate": 0.0,
+    "cache_hits_exact": 0,
+    "cache_hits_normalized": 0,
+    "cache_misses": 0,
+    "total_attempts": 501,
+    "total_retries": 1,
+    "wall_time_s": 0.007,
+    "per_provider": {
+      "mock-premium": {
+        "requests": 500,
+        "input_tokens": 3586,
+        "output_tokens": 10018,
+        "cost_usd": 0.40812
+      }
+    }
+  },
+  "cost_saved_usd": 0.390904,
+  "cost_saved_pct": 95.78,
+  "unique_prompt_sensitivity": {
+    "note": "500 unique prompts, zero repeats; cache hit rate is 0 by construction, so this isolates routing",
+    "gateway": {
+      "arm": "gateway (unique prompts)",
+      "requests": 500,
+      "successes": 500,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "total_cost_usd": 0.126696,
+      "total_tokens": 15837,
+      "mean_latency_ms_simulated": 54.881,
+      "p95_latency_ms_simulated": 63.57,
+      "cache_hit_rate": 0.0,
+      "cache_hits_exact": 0,
+      "cache_hits_normalized": 0,
+      "cache_misses": 500,
+      "total_attempts": 504,
+      "total_retries": 4,
+      "wall_time_s": 0.009,
+      "per_provider": {
+        "mock-standard": {
+          "requests": 500,
+          "input_tokens": 6000,
+          "output_tokens": 9837,
+          "cost_usd": 0.126696
+        }
+      }
+    },
+    "baseline": {
+      "arm": "baseline (unique prompts)",
+      "requests": 500,
+      "successes": 500,
+      "failures": 0,
+      "failure_rate": 0.0,
+      "total_cost_usd": 0.46878,
+      "total_tokens": 15626,
+      "mean_latency_ms_simulated": 107.852,
+      "p95_latency_ms_simulated": 123.65,
+      "cache_hit_rate": 0.0,
+      "cache_hits_exact": 0,
+      "cache_hits_normalized": 0,
+      "cache_misses": 0,
+      "total_attempts": 501,
+      "total_retries": 1,
+      "wall_time_s": 0.006,
+      "per_provider": {
+        "mock-premium": {
+          "requests": 500,
+          "input_tokens": 6000,
+          "output_tokens": 9626,
+          "cost_usd": 0.46878
+        }
+      }
+    },
+    "cost_saved_pct": 72.97
+  }
+}
